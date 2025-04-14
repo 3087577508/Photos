@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.PhotoViewController">
+
+    <top>
+        <Label fx:id="albumTitle" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets top="20" bottom="10"/>
+            </BorderPane.margin>
+        </Label>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="10" style="-fx-padding: 10;">
+            <ListView fx:id="photoList" prefHeight="300" prefWidth="400"/>
+        </VBox>
+    </center>
+
+    <bottom>
+        <VBox spacing="10" alignment="CENTER" style="-fx-padding: 10;">
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Add Photo" onAction="#handleAdd"/>
+                <Button text="Delete Photo" onAction="#handleDelete"/>
+                <Button text="Edit Caption" onAction="#handleEditCaption"/>
+                <Button text="Add Tag" onAction="#handleAddTag"/>
+                <Button text="Delete Tag" onAction="#handleDeleteTag"/>
+                <Button text="View Photo" onAction="#handleView"/>
+            </HBox>
+
+            <Button text="Back to Dashboard" onAction="#handleBack"/>
+        </VBox>
+    </bottom>
+
+</BorderPane>

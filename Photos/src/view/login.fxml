@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.LoginController">
+
+    <center>
+        <VBox alignment="CENTER" spacing="15" style="-fx-padding: 30;">
+            <Label text="Photo Application Login" style="-fx-font-size: 16px;" />
+            
+            <TextField fx:id="usernameField" promptText="Enter username" onAction="#handleLogin"/>
+            <TextField fx:id="visiblePasswordField" promptText="Enter password" visible="false" managed="false" onAction="#handleLogin"/>
+            <PasswordField fx:id="passwordField" promptText="Enter password" onAction="#handleLogin"/>
+            <HBox alignment="CENTER_RIGHT">
+                <CheckBox text="Show Password" onAction="#togglePasswordVisibility"/>
+            </HBox>
+            <Button text="Login" onAction="#handleLogin"/>
+        </VBox>
+    </center>
+</BorderPane>

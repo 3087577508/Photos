@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.AdminController">
+
+    <top>
+        <Label text="Admin Panel - Manage Users" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets top="20" bottom="10" />
+            </BorderPane.margin>
+        </Label>
+    </top>
+
+    <center>
+        <VBox spacing="10" alignment="CENTER" style="-fx-padding: 20;">
+            <TableView fx:id="userTable" prefWidth="300">
+                <columns>
+                    <TableColumn fx:id="usernameColumn" text="Username" prefWidth="280"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <VBox spacing="10" alignment="CENTER" style="-fx-padding: 10;">
+            <HBox spacing="10" alignment="CENTER">
+                <TextField fx:id="usernameField" promptText="Enter new username"/>
+                <TextField fx:id="visiblePasswordField" promptText="Password" visible="false" managed="false"/>
+                <PasswordField fx:id="passwordField" promptText="Enter password"/>
+                <CheckBox text="Show" onAction="#togglePasswordVisibility"/>
+                <Button text="Add User" onAction="#handleAddUser"/>
+                <Button text="Delete Selected" onAction="#handleDeleteUser"/>
+            </HBox>
+            <Button text="Log Out" onAction="#handleLogout"/>
+        </VBox>
+    </bottom>
+
+</BorderPane>

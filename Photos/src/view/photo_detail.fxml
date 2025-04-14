@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.PhotoDetailController">
+
+    <top>
+        <Label fx:id="fileNameLabel" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets top="20" bottom="10"/>
+            </BorderPane.margin>
+        </Label>
+    </top>
+
+    <center>
+        <VBox spacing="10" alignment="CENTER" style="-fx-padding: 10;">
+            <ImageView fx:id="photoImage" fitWidth="300" preserveRatio="true"/>
+            <Label fx:id="dateLabel"/>
+            <Label fx:id="captionLabel"/>
+            <Label text="Tags:"/>
+            <ListView fx:id="tagList" prefHeight="100" prefWidth="200"/>
+        </VBox>
+    </center>
+
+    <bottom>
+        <VBox spacing="10" alignment="CENTER" style="-fx-padding: 10;">
+            <HBox spacing="10" alignment="CENTER">
+                <TextField fx:id="tagKeyField" promptText="Tag Key"/>
+                <TextField fx:id="tagValueField" promptText="Tag Value"/>
+                <Button text="Add Tag" onAction="#handleAddTag"/>
+                <Button text="Delete Selected Tag" onAction="#handleDeleteTag"/>
+            </HBox>
+            <Button text="Back" onAction="#handleBack"/>
+        </VBox>
+    </bottom>
+</BorderPane>
