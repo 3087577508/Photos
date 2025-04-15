@@ -38,7 +38,6 @@ public class LoginController {
 
         Stage stage = (Stage) usernameField.getScene().getWindow();
 
-        // 管理员特殊处理（不检查密码）
         if (username.equalsIgnoreCase("admin")) {
             try {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/admin.fxml"));

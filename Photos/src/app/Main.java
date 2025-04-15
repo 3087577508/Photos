@@ -11,7 +11,6 @@ public class Main extends Application {
     public static AppData appData;
     public static final String DATA_PATH = "data/save.dat";
 
-    // ✅ 添加当前登录用户支持
     private static User currentUser;
 
     public static User getCurrentUser() {
