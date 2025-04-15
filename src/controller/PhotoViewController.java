@@ -85,18 +85,41 @@ public class PhotoViewController {
         File selectedFile = fileChooser.showOpenDialog(photoList.getScene().getWindow());
 
         if (selectedFile != null) {
-            String filePath = selectedFile.getAbsolutePath();
-            Photo sharedPhoto = Main.appData.addOrGetPhoto(filePath, new Date());
+            try {
+            
+                File photosDir = new File("data/photos");
+                if (!photosDir.exists()) {
+                    photosDir.mkdirs();
+                }
 
-            if (currentAlbum.containsPhoto(sharedPhoto)) {
-                showAlert("Photo already exists.");
-                return;
-            }
+                String fileName = selectedFile.getName();
+                File destFile = new File(photosDir, fileName);
 
-            currentAlbum.addPhoto(sharedPhoto);
-            photoItems.add(sharedPhoto);
+                if (!destFile.exists()) {
+                    java.nio.file.Files.copy(
+                        selectedFile.toPath(),
+                        destFile.toPath(),
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING
+                    );
+                }
+
+                String relativePath = "data/photos/" + fileName;
+                Photo newPhoto = new Photo(relativePath, new Date());
+
+                if (currentAlbum.containsPhoto(newPhoto)) {
+                    showAlert("Photo already exists.");
+                    return;
+                }
+
+                currentAlbum.addPhoto(newPhoto);
+                photoItems.add(newPhoto);
+            } catch (Exception e) {
+                e.printStackTrace();
+                showAlert("Failed to copy and add photo.");
+            }   
         }
     }
+
 
     @FXML
     private void handleDelete() {

@@ -33,6 +33,9 @@ public class SearchController {
     private TextField tagValueField;
 
     @FXML
+    private TextField captionField;
+
+    @FXML
     private DatePicker startDatePicker;
 
     @FXML
@@ -50,10 +53,11 @@ public class SearchController {
 
         String key = tagKeyField.getText().trim().toLowerCase();
         String value = tagValueField.getText().trim().toLowerCase();
+        String caption = captionField.getText().trim().toLowerCase();
         LocalDate start = startDatePicker.getValue();
         LocalDate end = endDatePicker.getValue();
 
-        if (key.isEmpty() && value.isEmpty() && start == null && end == null) {
+        if (key.isEmpty() && value.isEmpty() && caption.isEmpty() && start == null && end == null) {
             showAlert("Please enter at least one search condition.");
             return;
         }
@@ -65,6 +69,7 @@ public class SearchController {
             for (Photo photo : album.getPhotos()) {
                 boolean matchesTag = true;
                 boolean matchesDate = true;
+                boolean matchesCaption = true;
 
                 // Tag filter
                 if (!key.isEmpty() || !value.isEmpty()) {
@@ -76,6 +81,12 @@ public class SearchController {
                             break;
                         }
                     }
+                }
+
+                // Caption filter
+                if (!caption.isEmpty()) {
+                    String photoCaption = photo.getCaption() != null ? photo.getCaption().toLowerCase() : "";
+                    matchesCaption = photoCaption.contains(caption);
                 }
 
                 // Date filter
@@ -91,7 +102,7 @@ public class SearchController {
                     }
                 }
 
-                if (matchesTag && matchesDate && !matchedPhotos.contains(photo)) {
+                if (matchesTag && matchesDate && matchesCaption && !matchedPhotos.contains(photo)) {
                     matchedPhotos.add(photo);
                 }
             }
@@ -169,7 +180,7 @@ public class SearchController {
             showAlert("Failed to load image.");
         }
     }
-    
+
     @FXML
     private void handleBack() {
         try {

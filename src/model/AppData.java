@@ -3,17 +3,13 @@ package model;
 import java.io.*;
 import java.util.*;
 
-import app.Main;
-
 public class AppData implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private List<User> users;
-    private List<Photo> allPhotos = new ArrayList<>();
 
     public AppData() {
         this.users = new ArrayList<>();
-        this.allPhotos = new ArrayList<>();
     }
 
     public List<User> getUsers() {
@@ -68,28 +64,5 @@ public class AppData implements Serializable {
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(filepath))) {
             return (AppData) ois.readObject();
         }
-    }
-
-    public List<Photo> getAllPhotos() {
-        return allPhotos;
-    }
-
-    public Photo getPhotoByPath(String filePath) {
-        for (Photo p : allPhotos) {
-            if (p.getFilePath().equals(filePath)) {
-                return p;
-            }
-        }
-        return null;
-    }
-
-    public Photo addOrGetPhoto(String filePath, Date date) {
-        Photo existing = getPhotoByPath(filePath);
-        if (existing != null) {
-            return existing;
-        }
-        Photo newPhoto = new Photo(filePath, date);
-        allPhotos.add(newPhoto); // 仅添加到全局集合
-        return newPhoto;
     }
 }

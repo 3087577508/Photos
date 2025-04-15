@@ -16,6 +16,7 @@ public class Photo implements Serializable {
         this.caption = "";
     }
 
+    // ✅ 新增构造函数（用于快速创建 Photo 判断是否重复）
     public Photo(String fileName) {
         this.filePath = fileName;
         this.date = new Date();
@@ -23,6 +24,7 @@ public class Photo implements Serializable {
         this.caption = "";
     }
 
+    // ✅ 新增构造函数（用于 controller 添加新照片）
     public Photo(String fileName, Date date, String path) {
         this.filePath = path;
         this.date = date;
@@ -34,6 +36,7 @@ public class Photo implements Serializable {
         return filePath;
     }
 
+    // ✅ 新增：用于 UI 中显示
     public String getFileName() {
         if (filePath == null) return "";
         int sep = filePath.lastIndexOf("\\");

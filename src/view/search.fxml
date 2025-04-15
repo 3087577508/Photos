@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?> 
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
@@ -19,14 +19,17 @@
                 <Label text="Tag Value:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
                 <TextField fx:id="tagValueField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
-                <Label text="Start Date:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                <DatePicker fx:id="startDatePicker" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Caption:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="captionField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
-                <Label text="End Date:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-                <DatePicker fx:id="endDatePicker" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Start Date:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="startDatePicker" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="End Date:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="endDatePicker" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
 
                 <Button text="Search" onAction="#handleSearch"
-                        GridPane.rowIndex="4" GridPane.columnIndex="0" GridPane.columnSpan="2"
+                        GridPane.rowIndex="5" GridPane.columnIndex="0" GridPane.columnSpan="2"
                         maxWidth="Infinity"/>
             </GridPane>
         </VBox>

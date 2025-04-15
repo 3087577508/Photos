@@ -26,9 +26,9 @@ public class AdminController {
 
     @FXML
     private PasswordField passwordField;
-
-    @FXML
-
+    
+    @FXML 
+    
     private TextField visiblePasswordField;
 
     private ObservableList<User> userList;
@@ -116,4 +116,5 @@ public class AdminController {
             passwordField.setManaged(false);
         }
     }
+
 }
