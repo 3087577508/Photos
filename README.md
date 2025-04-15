@@ -1,4 +1,4 @@
-# cs213-ass3
+# Photos
 
 name: Xicheng Li
 netid: xl657
