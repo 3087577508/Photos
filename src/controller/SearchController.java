@@ -71,7 +71,6 @@ public class SearchController {
                 boolean matchesDate = true;
                 boolean matchesCaption = true;
 
-                // Tag filter
                 if (!key.isEmpty() || !value.isEmpty()) {
                     matchesTag = false;
                     for (Tag tag : photo.getTags()) {
@@ -83,13 +82,11 @@ public class SearchController {
                     }
                 }
 
-                // Caption filter
                 if (!caption.isEmpty()) {
                     String photoCaption = photo.getCaption() != null ? photo.getCaption().toLowerCase() : "";
                     matchesCaption = photoCaption.contains(caption);
                 }
 
-                // Date filter
                 if (start != null || end != null) {
                     Date photoDate = photo.getDate();
                     LocalDate photoLocalDate = new java.sql.Date(photoDate.getTime()).toLocalDate();

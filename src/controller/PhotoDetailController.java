@@ -47,7 +47,6 @@ public class PhotoDetailController {
         dateLabel.setText("Date: " + photo.getDate());
         captionLabel.setText("Caption: " + photo.getCaption());
 
-        // 加载图像（如果路径有效）
         try {
             File file = new File(photo.getFilePath());
             if (file.exists()) {
